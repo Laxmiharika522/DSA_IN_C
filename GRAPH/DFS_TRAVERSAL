@@ -1,0 +1,45 @@
+#include <stdio.h>
+#define MAX 10
+
+// Structure for graph
+struct Graph {
+    int vertices;
+    int adj[MAX][MAX]; // adjacency matrix
+};
+
+// DFS function (recursive)
+void dfs(struct Graph *g, int vertex, int visited[]) {
+    printf("%d ", vertex);
+    visited[vertex] = 1;
+
+    for (int i = 0; i < g->vertices; i++) {
+        if (g->adj[vertex][i] == 1 && !visited[i]) {
+            dfs(g, i, visited);
+        }
+    }
+}
+
+int main() {
+    struct Graph g;
+    int visited[MAX] = {0};
+    int startVertex;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &g.vertices);
+
+    printf("Enter adjacency matrix (%d x %d):\n", g.vertices, g.vertices);
+    for (int i = 0; i < g.vertices; i++) {
+        for (int j = 0; j < g.vertices; j++) {
+            scanf("%d", &g.adj[i][j]);
+        }
+    }
+
+    printf("Enter starting vertex (0 to %d): ", g.vertices - 1);
+    scanf("%d", &startVertex);
+
+    printf("DFS Traversal: ");
+    dfs(&g, startVertex, visited);
+    printf("\n");
+
+    return 0;
+}
